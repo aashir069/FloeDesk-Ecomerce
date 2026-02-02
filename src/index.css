@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FloeDesk Design System
+   Premium ecommerce theme with Deep Teal, Soft Gold, and Cream palette
+   All colors in HSL format
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 45 30% 97%;
+    --foreground: 210 29% 24%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 29% 24%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 29% 24%;
+
+    /* Primary - Deep Teal */
+    --primary: 182 82% 26%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft Gold */
+    --secondary: 30 50% 64%;
+    --secondary-foreground: 210 29% 15%;
+
+    /* Muted - Light Cream */
+    --muted: 45 25% 93%;
+    --muted-foreground: 210 15% 45%;
+
+    /* Accent - Teal Light */
+    --accent: 182 60% 92%;
+    --accent-foreground: 182 82% 20%;
+
+    /* Destructive - Coral */
+    --destructive: 5 72% 66%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Sage Green */
+    --success: 120 14% 49%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 210 29% 15%;
+
+    /* UI Elements */
+    --border: 45 20% 88%;
+    --input: 45 20% 88%;
+    --ring: 182 82% 26%;
+
+    --radius: 0.5rem;
+
+    /* Extended Palette */
+    --teal-50: 182 60% 96%;
+    --teal-100: 182 60% 92%;
+    --teal-200: 182 55% 80%;
+    --teal-300: 182 50% 65%;
+    --teal-400: 182 70% 40%;
+    --teal-500: 182 82% 26%;
+    --teal-600: 182 85% 22%;
+    --teal-700: 182 88% 18%;
+
+    --gold-50: 40 60% 96%;
+    --gold-100: 38 55% 90%;
+    --gold-200: 35 50% 80%;
+    --gold-300: 32 48% 70%;
+    --gold-400: 30 50% 64%;
+    --gold-500: 28 55% 55%;
+    --gold-600: 25 60% 45%;
+
+    --cream-50: 45 35% 98%;
+    --cream-100: 45 30% 97%;
+    --cream-200: 45 25% 93%;
+    --cream-300: 45 20% 88%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(182 82% 26%) 0%, hsl(182 70% 35%) 50%, hsl(182 60% 45%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(30 50% 64%) 0%, hsl(38 60% 70%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(45 30% 98%) 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(13, 115, 119, 0.9) 0%, rgba(13, 115, 119, 0.7) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(210 29% 24% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(210 29% 24% / 0.08), 0 2px 4px -2px hsl(210 29% 24% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(210 29% 24% / 0.08), 0 4px 6px -4px hsl(210 29% 24% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(210 29% 24% / 0.1), 0 8px 10px -6px hsl(210 29% 24% / 0.05);
+    --shadow-card-hover: 0 25px 50px -12px hsl(182 82% 26% / 0.15);
+    --shadow-gold: 0 10px 25px -5px hsl(30 50% 64% / 0.3);
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 182 82% 26%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 182 60% 92%;
+    --sidebar-accent-foreground: 182 82% 20%;
+    --sidebar-border: 45 20% 88%;
+    --sidebar-ring: 182 82% 26%;
+  }
+
+  .dark {
+    --background: 210 29% 10%;
+    --foreground: 45 30% 95%;
+
+    --card: 210 25% 14%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 210 25% 14%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 182 70% 45%;
+    --primary-foreground: 210 29% 10%;
+
+    --secondary: 30 45% 55%;
+    --secondary-foreground: 210 29% 10%;
+
+    --muted: 210 20% 20%;
+    --muted-foreground: 45 15% 65%;
+
+    --accent: 182 50% 25%;
+    --accent-foreground: 182 60% 85%;
+
+    --destructive: 5 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 25%;
+    --input: 210 20% 25%;
+    --ring: 182 70% 45%;
+
+    --sidebar-background: 210 25% 12%;
+    --sidebar-foreground: 45 30% 90%;
+    --sidebar-primary: 182 70% 45%;
+    --sidebar-primary-foreground: 210 29% 10%;
+    --sidebar-accent: 182 40% 20%;
+    --sidebar-accent-foreground: 182 60% 85%;
+    --sidebar-border: 210 20% 25%;
+    --sidebar-ring: 182 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .hero-overlay {
+    background: var(--gradient-overlay);
+  }
+
+  /* Card Styles */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Button Glow Effects */
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(0 0% 100% / 0.2) 0%, hsl(0 0% 100% / 0) 100%);
+  }
+
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Gold Accent Button */
+  .btn-gold {
+    @apply bg-secondary text-secondary-foreground font-semibold;
+    box-shadow: var(--shadow-gold);
+    @apply transition-all duration-300;
+  }
+
+  .btn-gold:hover {
+    @apply brightness-110;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px hsl(30 50% 64% / 0.4);
+  }
+
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-hero);
+  }
+
+  /* Section Dividers */
+  .section-divider {
+    @apply w-24 h-1 mx-auto rounded-full;
+    background: var(--gradient-gold);
+  }
+
+  /* Product Card Image Zoom */
+  .product-image-zoom {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .product-image-zoom:hover {
+    transform: scale(1.08);
+  }
+
+  /* Input Focus States */
+  .input-focus {
+    @apply transition-all duration-200;
+  }
+
+  .input-focus:focus {
+    @apply ring-2 ring-primary/30 border-primary;
+  }
+
+  /* Badge Styles */
+  .badge-new {
+    @apply bg-primary text-primary-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .badge-sale {
+    @apply bg-destructive text-destructive-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  .badge-eco {
+    @apply bg-success text-success-foreground text-xs font-semibold px-2 py-1 rounded-full;
+  }
+
+  /* Container Widths */
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Animated Underline */
+  .animated-underline {
+    @apply relative;
+  }
+
+  .animated-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+
+  .animated-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply animate-pulse bg-muted rounded;
+  }
+
+  /* Scroll Animations */
+  .fade-in-up {
+    @apply opacity-0 translate-y-8;
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger Animation Delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+@layer utilities {
+  /* Custom Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.1), transparent);
+    background-size: 200% 100%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Backdrop Blur */
+  .backdrop-blur-nav {
+    backdrop-filter: blur(12px) saturate(180%);
+  }
+
+  /* Text Shadow */
+  .text-shadow {
+    text-shadow: 0 2px 4px hsl(210 29% 24% / 0.3);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px hsl(210 29% 24% / 0.4);
+  }
+}
